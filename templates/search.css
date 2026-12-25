@@ -1,0 +1,14 @@
+  #legend #search { margin: 6px 0; }
+  #legend #gene { display: inline-block; width: 170px; padding: 4px 6px; font-size: 14px; }
+  #legend #found { font-size: 12px; color: #52514e; max-width: 260px; }
+  #legend { max-height: calc(100vh - 44px); overflow-y: auto; }
+  #legend #picks { max-width: 270px; margin: 6px 0; font-size: 12px; }
+  #legend #chips { max-height: 90px; overflow-y: auto; }
+  #legend #chips button { margin: 2px 4px 2px 0; border: 1px solid #7b2cbf; border-radius: 10px;
+                          background: #f6effc; cursor: pointer; }
+  #legend #open-picks { display: inline-block; margin: 4px 6px 0 0; padding: 4px 8px; border-radius: 4px;
+                        background: #7b2cbf; color: #fff; text-decoration: none; }
+  #legend [hidden] { display: none !important; }
+  #export-all { position: fixed; top: 12px; right: 12px; z-index: 1; padding: 10px 14px; border: 1px solid #b8b7b1;
+                border-radius: 6px; background: #fff; color: #111; font: 600 14px sans-serif; cursor: pointer; }
+  #export-all:disabled { opacity: 0.55; cursor: wait; }

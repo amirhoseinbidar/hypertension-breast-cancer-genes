@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/standalone/umd/vis-network.min.js"></script>
+<style>
+  body { margin: 0; font-family: sans-serif; background: #fcfcfb; color: #0b0b0b; }
+  #legend { position: absolute; top: 12px; left: 12px; background: #ffffffee; padding: 10px 12px;
+            border: 1px solid #e0dfd9; border-radius: 6px; font-size: 14px; z-index: 1; }
+  #legend label { display: flex; align-items: center; gap: 6px; margin: 3px 0; cursor: pointer; user-select: none; }
+  #legend label.off { opacity: 0.35; }
+  #legend input { display: none; }
+  #legend label.links input { display: inline; margin: 0; }
+  #legend .mods { max-height: 35vh; overflow-y: auto; margin-bottom: 4px; }
+  #legend img { width: 16px; height: 16px; }
+  #legend small { color: #52514e; }
+  #net { width: 100vw; height: 100vh; }
+  div.vis-tooltip { white-space: pre-line !important; font-family: sans-serif; }
+__SEARCH_CSS__
+</style>
+</head>
+<body>
+<div id="legend"><b id="title">__TITLE__</b>__SEARCH__<small>click a group to hide / show it</small>__LEGEND__<div id="modules">__TOGGLE__</div><small><span id="counts">__COUNTS__</span> · hover a gene for details</small></div>
+<button id="export-all" type="button" disabled>Export all nodes as high-resolution PNG</button>
+<div id="net"></div>
+<script>
+__NETWORK_JS__
+
+  // legend: click a group to hide / show its genes
+  document.querySelectorAll("#legend input[value]").forEach(box => {
+    box.addEventListener("change", () => {
+      box.parentElement.classList.toggle("off", !box.checked);
+      nodes.update(nodes.get({filter: n => n.group_name === box.value})
+                        .map(n => ({id: n.id, hidden: !box.checked})));
+    });
+  });
+</script>
+</body>
+</html>

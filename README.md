@@ -37,7 +37,7 @@ Run the notebooks in this order from the project folder.
 
 ### 3. `visualize_network.ipynb`: interactive network views
 
-Writes standalone HTML pages (vis-network, loaded from a CDN). The big network is split into Louvain modules, and each module is drawn in its own circle. Genes in several diseases are drawn as pies of the disease colours. The module of every gene is saved as `<view>_modules.csv`.
+Writes standalone HTML pages (vis-network, loaded from a CDN). The big network is split into Louvain modules, and each module is drawn in its own circle. Genes in several diseases are drawn as pies of the disease colours. The module of every gene is saved as `<view>_modules.csv`. The HTML, CSS and JavaScript of the pages are in `templates/`.
 
 | Folder in `outputs/cutoff_0.1/` | Views                                                                                                                            |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
