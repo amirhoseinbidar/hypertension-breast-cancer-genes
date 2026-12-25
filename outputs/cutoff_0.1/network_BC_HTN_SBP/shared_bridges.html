@@ -213,6 +213,33 @@
   }
   network.on("afterDrawing", ctx => drawRings(ctx));
 
+  // zoomed in far enough, every gene on screen shows its name, also those without a label of their own
+  // (drawn on top of the view only, so the PNG export keeps just the normal labels)
+  const NAME_ZOOM = 0.5;  // lower = names appear earlier while zooming in
+  network.on("afterDrawing", ctx => {
+    if (network.getScale() < NAME_ZOOM) return;
+    const {clientWidth, clientHeight} = document.getElementById("net");
+    const min = network.DOMtoCanvas({x: 0, y: 0}), max = network.DOMtoCanvas({x: clientWidth, y: clientHeight});
+    const {size, color, strokeWidth, strokeColor} = LOOK.nodes.font;
+    ctx.save();
+    ctx.font = `${size}px arial`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = strokeWidth;
+    ctx.strokeStyle = strokeColor;
+    for (const {id} of nodeList) {
+      const {x, y} = network.getPosition(id);
+      if (x < min.x - 100 || x > max.x + 100 || y < min.y - 100 || y > max.y + 100) continue;
+      const node = nodes.get(id);
+      if (node.hidden || node.label) continue;
+      ctx.fillStyle = node.font?.color || color;
+      ctx.strokeText(id, x, y + node.size + 2);
+      ctx.fillText(id, x, y + node.size + 2);
+    }
+    ctx.restore();
+  });
+
   // "my genes" list: add genes with the box or a double-click, then open them with their related genes in a new tab
   function showPicks() {
     document.getElementById("chips").replaceChildren(...[...picks].map(g => {
